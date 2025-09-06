@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literatura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .dark .bg-gray-800 {
+            background-color: #1a202c;
+        }
+        .dark .text-white {
+            color: #fff;
+        }
+        .dark .bg-gray-700 {
+            background-color: #2d3748;
+        }
+        .dark .border-gray-600 {
+            border-color: #4a5568;
+        }
+        .dark .border-gray-700 {
+            border-color: #2d3748;
+        }
+        .dark .hover\:bg-gray-700:hover {
+            background-color: #2d3748;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-200 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-gray-800 text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <a href="#" class="text-3xl font-bold rounded-lg px-2 py-1 bg-red-600 text-white">Literatura</a>
+                <nav class="hidden md:flex space-x-4">
+                    <a href="#" class="text-sm font-semibold hover:text-red-400">Início</a>
+                    <a href="#" class="text-sm font-semibold hover:text-red-400">Autores</a>
+                    <a href="#" class="text-sm font-semibold hover:text-red-400">Clássicos</a>
+                    <a href="#" class="text-sm font-semibold hover:text-red-400">Gêneros</a>
+                    <a href="#" class="text-sm font-semibold hover:text-red-400">Top 100</a>
+                    <a href="#" class="text-sm font-semibold hover:text-red-400">Login</a>
+                </nav>
+            </div>
+            <div class="flex items-center space-x-2">
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="Procurar..." class="pl-10 pr-4 py-1 rounded-full text-sm w-48 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <button class="bg-red-600 text-white rounded-full px-4 py-1 text-sm hidden md:block hover:bg-red-700">Procurar</button>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-700 transition duration-300">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+                <button id="menu-toggle" class="md:hidden p-2 rounded-full hover:bg-gray-700 transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 text-white py-2 shadow-inner">
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Início</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Autores</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Clássicos</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Gêneros</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Top 100</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Login</a>
+        <div class="px-4 py-2 flex items-center">
+            <input type="text" placeholder="Procurar..." class="pl-10 pr-4 py-1 rounded-full text-sm w-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto p-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+
+        <!-- Sidebar (Left) -->
+        <aside class="w-full md:w-64 bg-white dark:bg-gray-800 p-4 rounded-lg shadow-lg flex-shrink-0">
+            <!-- Gêneros Literários -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold mb-2 flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM6 10a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM8 13a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"></path>
+                    </svg>
+                    Gêneros
+                </h3>
+                <ul class="space-y-1 text-sm">
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Romance</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Ficção Científica</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Poesia</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Fantasia</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Biografia</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Contos</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Ensaios</a></li>
+                </ul>
+            </div>
+
+            <!-- Ligações -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold mb-2 flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3.646 3.647a1 1 0 01-1.414 0l-3.647-3.646a2 2 0 012.828-2.828l.707.707.707-.707zm-7.778 7.778a2 2 0 11-2.828-2.828l3.646-3.647a1 1 0 011.414 0l3.647 3.646a2 2 0 01-2.828 2.828l-.707-.707-.707.707z" clip-rule="evenodd"></path>
+                    </svg>
+                    Ligações
+                </h3>
+                <ul class="space-y-1 text-sm">
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Contato</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Doar</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Perguntas frequentes</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Clube do Livro</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">RSS</a></li>
+                    <li><a href="#" class="block py-1 px-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">Parcerias</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <section class="flex-1 space-y-4">
+            <!-- Welcome Section -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+                <h2 class="text-xl font-bold mb-2">Literatura: Início</h2>
+                <p class="text-sm">Explore obras de grandes autores e mergulhe em histórias cativantes.</p>
+            </div>
+
+            <!-- Updates Section -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+                <h3 class="text-sm font-bold mb-2">Atualizações:</h3>
+                <ul class="list-disc list-inside text-sm space-y-1">
+                    <li>Novos e-books de clássicos adicionados ao catálogo.</li>
+                    <li>Seção "Clube do Livro" agora disponível para membros VIP.</li>
+                    <li><a href="#" class="text-blue-500 hover:underline">Guia de Estudos</a> para 'Dom Casmurro' agora online.</li>
+                    <li>Tema escuro e claro adicionado.</li>
+                    <li><a href="#" class="text-blue-500 hover:underline">Página de autores populares</a> adicionada.</li>
+                </ul>
+            </div>
+
+            <!-- Livros Section -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+                <h3 class="text-sm font-bold mb-4">Livros mais populares:</h3>
+                <!-- Livro Item 1 -->
+                <div class="flex items-start space-x-4 border-b border-gray-200 dark:border-gray-700 pb-4 mb-4">
+                    <img src="https://placehold.co/120x80/2d3748/ffffff?text=Capa" alt="Capa de Livro" class="rounded-lg shadow-md flex-shrink-0">
+                    <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                        <div class="col-span-2 md:col-span-4">
+                            <span class="font-bold">Nome</span>: Dom Casmurro
+                        </div>
+                        <div><span class="font-bold">Páginas</span>: 256</div>
+                        <div><span class="font-bold">Autor</span>: Machado de Assis</div>
+                        <div><span class="font-bold">Gênero</span>: Romance Psicológico</div>
+                        <div><span class="font-bold">Ano de publicação</span>: 1899</div>
+                    </div>
+                </div>
+
+                <!-- Livro Item 2 -->
+                <div class="flex items-start space-x-4 border-b border-gray-200 dark:border-gray-700 pb-4 mb-4">
+                    <img src="https://placehold.co/120x80/2d3748/ffffff?text=Capa" alt="Capa de Livro" class="rounded-lg shadow-md flex-shrink-0">
+                    <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                        <div class="col-span-2 md:col-span-4">
+                            <span class="font-bold">Nome</span>: A Hora da Estrela
+                        </div>
+                        <div><span class="font-bold">Páginas</span>: 88</div>
+                        <div><span class="font-bold">Autor</span>: Clarice Lispector</div>
+                        <div><span class="font-bold">Gênero</span>: Romance Existencialista</div>
+                        <div><span class="font-bold">Ano de publicação</span>: 1977</div>
+                    </div>
+                </div>
+
+                <!-- Livro Item 3 -->
+                <div class="flex items-start space-x-4">
+                    <img src="https://placehold.co/120x80/2d3748/ffffff?text=Capa" alt="Capa de Livro" class="rounded-lg shadow-md flex-shrink-0">
+                    <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                        <div class="col-span-2 md:col-span-4">
+                            <span class="font-bold">Nome</span>: Vidas Secas
+                        </div>
+                        <div><span class="font-bold">Páginas</span>: 176</div>
+                        <div><span class="font-bold">Autor</span>: Graciliano Ramos</div>
+                        <div><span class="font-bold">Gênero</span>: Romance Regionalista</div>
+                        <div><span class="font-bold">Ano de publicação</span>: 1938</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (optional) -->
+    <footer class="bg-gray-800 text-white p-4 mt-8 text-center text-sm">
+        &copy; 2025 Literatura. Todos os direitos reservados.
+    </footer>
+
+    <script>
+        // JavaScript para o menu mobile
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // JavaScript para o tema claro/escuro
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        // Inicializa o tema com base na preferência do sistema ou localStorage
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', function() {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
